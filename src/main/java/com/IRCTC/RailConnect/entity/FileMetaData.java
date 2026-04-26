@@ -1,8 +1,6 @@
 package com.IRCTC.RailConnect.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
@@ -15,18 +13,24 @@ public class FileMetaData {
     private String fileName;
     private String fileType;
     private long fileSize;
+
     @CreationTimestamp
+    @Column(updatable = false)
     private LocalDateTime uploadedAt;
+
+    @OneToOne(mappedBy = "fileMetaData")
+    private Train train;
 
     // IMPORTANT TO GET DEFAULT + ALL_ARGS_CONSTRUCTOR
     public FileMetaData() {}
 
-    public FileMetaData(String fileId, String fileName, String fileType, long fileSize, LocalDateTime uploadedAt) {
+    public FileMetaData(String fileId, String fileName, String fileType, long fileSize, LocalDateTime uploadedAt, Train train) {
         this.fileId = fileId;
         this.fileName = fileName;
         this.fileType = fileType;
         this.fileSize = fileSize;
         this.uploadedAt = uploadedAt;
+        this.train = train;
     }
 
     public String getFileId() {
@@ -65,7 +69,17 @@ public class FileMetaData {
         return uploadedAt;
     }
 
-    public void setUploadedAt(LocalDateTime uploadedAt) {
-        this.uploadedAt = uploadedAt;
+//    public void setUploadedAt() {
+//        if (uploadedAt == null) {
+//            uploadedAt = LocalDateTime.now();
+//        }
+//    }
+
+    public Train getTrain() {
+        return train;
+    }
+
+    public void setTrain(Train train) {
+        this.train = train;
     }
 }

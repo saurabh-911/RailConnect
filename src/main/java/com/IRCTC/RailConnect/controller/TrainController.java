@@ -1,10 +1,13 @@
 package com.IRCTC.RailConnect.controller;
 
+import com.IRCTC.RailConnect.dto.TrainDTO;
 import com.IRCTC.RailConnect.entity.Train;
 import com.IRCTC.RailConnect.exception.TrainNotFoundException;
 import com.IRCTC.RailConnect.service.TrainService;
 import com.IRCTC.RailConnect.dto.ErrorResponse;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Min;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -22,8 +25,12 @@ public class TrainController {
     }
 
     @GetMapping
-    public List<Train> getAll() {
-        return trainService.getAllTrain();
+    public Page<TrainDTO> getAll(@RequestParam(value = "page", defaultValue = "0") int page,
+                                 @Min(value = 1, message = "Size must be at least 1")
+                                 @RequestParam(value = "size", defaultValue = "10") int size,
+                       @RequestParam(value = "sortBy", defaultValue = "trainNumber") String sortBy,
+                       @RequestParam(value = "sortDir", defaultValue = "asc") String sortDir) {
+       return trainService.getAllTrain(page, size, sortBy, sortDir);
     }
 
     @GetMapping("/{trainNo}")

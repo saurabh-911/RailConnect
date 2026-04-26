@@ -21,6 +21,7 @@ public class User {
     private String email;
     private String password;
     private String phone;
+    private UserRole userRole;
     @CreationTimestamp
     private LocalDateTime createdAt;
 }

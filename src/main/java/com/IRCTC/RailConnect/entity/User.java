@@ -16,12 +16,12 @@ import java.time.LocalDateTime;
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Long id;
     private String name;
     private String email;
     private String password;
     private String phone;
-    private UserRole userRole;
+    private UserRole userRole = UserRole.ROLE_NORMAL;
     @CreationTimestamp
     private LocalDateTime createdAt;
 }

@@ -7,65 +7,51 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.util.List;
 
 @Entity
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
 public class Train {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
     private String trainNumber;
     private String trainName;
-    private int coaches;
+    private Integer coaches;
+    private String trainType;
+    private Integer totalDistance;
+    private Integer totalTravelTime;
+
+    @ManyToOne
+    @JoinColumn(name = "source_station_id")
+    private String sourceStation;
+
+    @ManyToOne
+    @JoinColumn(name = "destination_station_id")
+    private String destinationStation;
+
+    private String arrivalTime;
+    private String departureTime;
 
     @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "image_id")
     private FileMetaData fileMetaData;
 
-//    @ManyToMany(cascade = CascadeType.ALL)
-//    @JoinTable(name = "train_station",
-//            joinColumns = @JoinColumn(name = "train_number"),
-//            inverseJoinColumns = @JoinColumn(name = "station_code"))
-//    private List<Station> stations;
+    @ManyToMany(cascade = CascadeType.ALL)
+    @JoinTable(name = "train_station",
+            joinColumns = @JoinColumn(name = "train_number"),
+            inverseJoinColumns = @JoinColumn(name = "station_code"))
+    private List<Station> stations;
 
+    // routes...
 
-    public Train() {}
-
-    public Train(String trainNumber, String trainName, int coaches, FileMetaData fileMetaData) {
-        this.trainNumber = trainNumber;
-        this.trainName = trainName;
-        this.coaches = coaches;
-        this.fileMetaData = fileMetaData;
-    }
-
-    public String getTrainNumber() {
-        return trainNumber;
-    }
-
-    public void setTrainNumber(String trainNumber) {
-        this.trainNumber = trainNumber;
-    }
-
-    public String getTrainName() {
-        return trainName;
-    }
-
-    public void setTrainName(String trainName) {
-        this.trainName = trainName;
-    }
-
-    public int getCoaches() {
-        return coaches;
-    }
-
-    public void setCoaches(int coaches) {
-        this.coaches = coaches;
-    }
-
-    public FileMetaData getFileMetaData() {
-        return fileMetaData;
-    }
-
-    public void setFileMetaData(FileMetaData fileMetaData) {
-        this.fileMetaData = fileMetaData;
-    }
+    // schedules...
 }
